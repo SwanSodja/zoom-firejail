@@ -5,25 +5,19 @@ include zoom.local
 # Persistent global definitions
 include globals.local
 
+noblacklist ${HOME}/.cache/zoom
+noblacklist ${HOME}/.config/zoom.conf
 noblacklist ${HOME}/.config/zoomus.conf
 noblacklist ${HOME}/.zoom
+noblacklist ${HOME}/.local
 
 # for SSO via firefox:
 noblacklist ${HOME}/.mozilla
 noblacklist ${HOME}/.cache/mozilla
 
-# include disable-common.inc # hopefully not needed because we have 'private' later anyway
 include disable-devel.inc
 include disable-interpreters.inc
 include disable-programs.inc
-
-mkdir ${HOME}/.cache/zoom
-mkfile ${HOME}/.config/zoomus.conf
-mkdir ${HOME}/.zoom
-whitelist ${HOME}/.cache/zoom
-whitelist ${HOME}/.config/zoomus.conf
-whitelist ${HOME}/.zoom
-include whitelist-common.inc
 
 caps.drop all
 netfilter

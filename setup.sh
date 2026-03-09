@@ -51,6 +51,17 @@ pushd "$zoomHome"
 :: mkdir -p "$zoomHome/bin"
 :: ln -sfvr "$zoomHome/zoom/ZoomLauncher" "$zoomHome/bin/zoom"
 
+== install missing Qt plugins
+# The zoom tarball omits the Qt SQLite driver; without it, encrypted databases
+# fail on every launch, breaking credential persistence and causing migration errors.
+for qtdir in /usr/lib/qt/plugins/sqldrivers /usr/lib/qt6/plugins/sqldrivers ; do
+    if [[ -f "$qtdir/libqsqlite.so" ]]; then
+        :: mkdir -p "$zoomHome/zoom/Qt/plugins/sqldrivers"
+        :: cp -v "$qtdir/libqsqlite.so" "$zoomHome/zoom/Qt/plugins/sqldrivers/"
+        break
+    fi
+done
+
 == setup mime outside the sandbox
 :: mkdir -p "$HOME/.local/share/applications"
 desktop-entry "$zoomWrapper" | :: tee "$HOME/.local/share/applications/zoom-firejail.desktop" > /dev/null
